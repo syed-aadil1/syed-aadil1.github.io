@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Syed Aadil · Lead Backend Engineer</title>
-  <meta name="description" content="Syed Aadil, Lead Backend Engineer at Practo. Nine years of scalable, reliable, highly available backend systems for SaaS and AI products, with Django, Laravel, React and TypeScript.">
+  <meta name="description" content="Syed Aadil, Lead Backend Engineer at Practo. Nine years of scalable, reliable, highly available backend systems for SaaS and AI products, with Django, Laravel, React, TypeScript, MCP and A2A.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Syed Aadil · Lead Backend Engineer">
-  <meta property="og:description" content="Nine years of scalable, reliable, highly available backend systems for SaaS and AI products, efficient to run and easy to configure.">
+  <meta property="og:description" content="Nine years of scalable, reliable, highly available backend systems for SaaS and AI products, including MCP servers and A2A agents.">
   <meta property="og:url" content="https://syed-aadil1.github.io/">
   <meta property="og:image" content="https://syed-aadil1.github.io/og-image.jpg?v=3">
   <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
 
     <div class="hero-foot">
       <h1 class="hero-title arrive" style="--i:1">Syed Aadil, <span class="keep">Lead Backend Engineer</span></h1>
-      <p class="hero-line arrive" style="--i:2">Scalable, highly available backend systems for SaaS and AI products, efficient to run and easy to configure.</p>
+      <p class="hero-line arrive" style="--i:2">Scalable, highly available backend systems for SaaS and AI products, including MCP servers and A2A&nbsp;agents. Efficient to run and easy to configure.</p>
     </div>
   </header>
 
@@ -275,7 +275,23 @@
       <div class="grid">
         <h2 class="projects-title reveal" id="projects-title">Projects and credentials</h2>
         <div class="stage reveal-fade">
-          <div class="stage-item ui is-on" data-ui data-key="chatbot">
+          <pre class="stage-item stage-code is-on" data-key="agents"><code><span class="c"># other agents find it by its card (A2A)</span>
+<span class="k">$</span> curl a2a.example/.well-known/agent-card.json
+{
+  "name": "Places agent",
+  "url": "https://a2a.example/rpc",
+  "skills": [{"id": "find_places"},
+             {"id": "check_availability"}]
+}
+
+<span class="c"># assistants call its tools (MCP)</span>
+<span class="k">→</span> tools/call check_availability
+  {"place": "pl_8f21", "date": "2026-12-19"}
+<span class="ok">← 3 options free that day, from ₹6,400</span>
+
+<span class="c"># a date that has already passed</span>
+<span class="nil">← isError: the date must be today or later</span></code></pre>
+          <div class="stage-item ui" data-ui data-key="chatbot">
             <div class="ui-top"><span class="ui-title">Document Q&amp;A</span><span class="ui-sub">leave-policy.pdf, 42 pages</span></div>
             <div class="ui-msgs">
               <p class="ui-q">How many days of paternity leave do we get?</p>
@@ -321,27 +337,31 @@ Retry-After: 18</code></pre>
         </div>
 
         <div class="projects-list">
-          <div class="row is-active reveal" style="--i:0" data-key="chatbot">
-            <button class="row-head" type="button" aria-expanded="true" aria-controls="row-chatbot"><span class="row-name">Document Q&amp;A chatbot</span><span class="row-year">2025</span></button>
+          <div class="row is-active reveal" style="--i:0" data-key="agents">
+            <button class="row-head" type="button" aria-expanded="true" aria-controls="row-agents"><span class="row-name">AI agent platform</span><span class="row-year">2026</span></button>
+            <div class="row-body" id="row-agents"><div><p>An MCP server and A2A agents that let AI assistants such as Claude and ChatGPT look up places, answer questions about them and check live availability. Each agent publishes an agent card, so other agents can find it and call it.</p></div></div>
+          </div>
+          <div class="row reveal" style="--i:1" data-key="chatbot">
+            <button class="row-head" type="button" aria-expanded="false" aria-controls="row-chatbot"><span class="row-name">Document Q&amp;A chatbot</span><span class="row-year">2025</span></button>
             <div class="row-body" id="row-chatbot"><div><p>Answers questions from uploaded PDFs using embeddings and vector search. Python, FastAPI and the OpenAI API, deployed on Azure App Service with the files in Blob Storage.</p></div></div>
           </div>
-          <div class="row reveal" style="--i:1" data-key="expense">
+          <div class="row reveal" style="--i:2" data-key="expense">
             <button class="row-head" type="button" aria-expanded="false" aria-controls="row-expense"><span class="row-name">Expense splitter</span><span class="row-year">2022</span></button>
             <div class="row-body" id="row-expense"><div><p>Tracks and splits shared expenses between friends, with email reminders. A Laravel API with a React and TypeScript front end, in containers on Google Cloud Run with Cloud SQL.</p></div></div>
           </div>
-          <div class="row reveal" style="--i:2" data-key="shortener">
+          <div class="row reveal" style="--i:3" data-key="shortener">
             <button class="row-head" type="button" aria-expanded="false" aria-controls="row-shortener"><span class="row-name">URL shortener API</span><span class="row-year">2020</span></button>
             <div class="row-body" id="row-shortener"><div><p>A REST API for short links, with click analytics and rate limiting. FastAPI, PostgreSQL and Redis in Docker, with CI on GitHub Actions.</p></div></div>
           </div>
-          <div class="row reveal" style="--i:3" data-key="aws">
+          <div class="row reveal" style="--i:4" data-key="aws">
             <button class="row-head" type="button" aria-expanded="false" aria-controls="row-aws"><span class="row-name">AWS Certified Developer, Associate</span><span class="row-year">2022</span></button>
             <div class="row-body" id="row-aws"><div><p>Amazon Web Services certification. On AWS I have worked with EC2, S3, RDS and Lambda.</p></div></div>
           </div>
-          <div class="row reveal" style="--i:4" data-key="spot">
+          <div class="row reveal" style="--i:5" data-key="spot">
             <button class="row-head" type="button" aria-expanded="false" aria-controls="row-spot"><span class="row-name">Spot Award, Practo</span><span class="row-year">2024</span></button>
             <div class="row-body" id="row-spot"><div><p>A Spot Award from Practo in 2024, my second year there.</p></div></div>
           </div>
-          <div class="row reveal" style="--i:5" data-key="jmi">
+          <div class="row reveal" style="--i:6" data-key="jmi">
             <button class="row-head" type="button" aria-expanded="false" aria-controls="row-jmi"><span class="row-name">B.Tech, Computer Engineering</span><span class="row-year">2015–19</span></button>
             <div class="row-body" id="row-jmi"><div><p>Jamia Millia Islamia, New Delhi. CGPA 8.9 out of 10.</p></div></div>
           </div>
@@ -359,7 +379,7 @@ Retry-After: 18</code></pre>
         <div class="about-text">
           <h2 class="reveal" id="about-title">About</h2>
           <p class="about-para reveal" style="--i:1">I am a Lead Backend Engineer at Practo. I began freelancing in 2017, while still at Jamia Millia Islamia, and went full time in 2019. Most of my work is in PHP with Laravel and in Python with Django, with React and TypeScript on the front end. I have worked on healthcare, travel and HR products, and I am at home with SQL, REST APIs and the cloud.</p>
-          <p class="about-para reveal" style="--i:2">Along the way I fixed a double-booking bug with Redis locks, made slot search about 40% faster, and set up the Grafana dashboards and alerts for Practo’s booking services. These days I also review code and help two junior developers find their feet.</p>
+          <p class="about-para reveal" style="--i:2">Along the way I fixed a double-booking bug with Redis locks, made slot search about 40% faster, and set up the Grafana dashboards and alerts for Practo’s booking services. These days I also build MCP servers and A2A agents, review code and help two junior developers find their feet.</p>
         </div>
       </div>
       <div class="about-row about-row--record">
@@ -387,8 +407,15 @@ Retry-After: 18</code></pre>
               <li><span>Google Cloud</span><span>Expense splitter</span></li>
               <li><span>Docker</span><span>Darwinbox</span></li>
             </ul></div>
+            <div class="record reveal" style="--i:3"><h3>AI</h3><ul>
+              <li><span>MCP servers</span><span>Agent platform</span></li>
+              <li><span>A2A agents</span><span>Agent platform</span></li>
+              <li><span>OpenAI API</span><span>Chatbot</span></li>
+              <li><span>Embeddings, vector search</span><span>Chatbot</span></li>
+              <li><span>LLM ticket summaries</span><span>Practo</span></li>
+            </ul></div>
           </div>
-          <p class="also reveal" style="--i:3">Also Flask, Redux Toolkit, Next.js, Tailwind, Jenkins, GitHub Actions, Postman, Jira and Git.</p>
+          <p class="also reveal" style="--i:4">Also Flask, Redux Toolkit, Next.js, Tailwind, Jenkins, GitHub Actions, Postman, Jira and Git.</p>
         </div>
       </div>
     </section>

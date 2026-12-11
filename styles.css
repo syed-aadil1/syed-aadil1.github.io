@@ -200,7 +200,7 @@ code, pre { font-family: var(--mono); }
 /* ---------- list: sticky photograph, active list ---------- */
 .projects { padding-top: var(--section); }
 .projects .grid { align-items: start; }
-.stage { grid-column: 1 / 6; grid-row: 1 / span 2; position: sticky; top: 12vh; width: min(100%, 34vw); aspect-ratio: 4 / 5; overflow: hidden; background: #0b0b0c; }
+.stage { grid-column: 1 / 6; grid-row: 1 / span 2; position: sticky; top: 12vh; width: min(100%, 34vw); aspect-ratio: 4 / 5; overflow: hidden; background: #0b0b0c; container-type: inline-size; }
 .stage-item { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease-out), visibility 0s linear 300ms; }
 .stage-item.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
 img.stage-item { object-fit: cover; }
@@ -239,7 +239,7 @@ img.stage-item { object-fit: cover; }
 .ui-list small { display: block; color: var(--muted); font-size: var(--t-5); }
 .ui-settle li span:last-child { color: #30d158; }
 .ui-btn { margin-top: auto; align-self: flex-start; background: #2c2c2e; border-radius: 980px; padding: 8px 16px; }
-.stage-code { margin: 0; padding: 26px; background: #0b0b0c; color: #d1d1d6; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow: hidden; }
+.stage-code { margin: 0; padding: clamp(16px, 6cqi, 26px); background: #0b0b0c; color: #d1d1d6; font-size: clamp(10px, 3.1cqi, 13px); line-height: 1.6; white-space: pre-wrap; overflow: hidden; }
 .stage-code .c { color: #98989d; }
 .stage-code .k { color: var(--accent); }
 .stage-code .ok { color: #30d158; }
@@ -257,7 +257,7 @@ img.stage-item { object-fit: cover; }
 .about-para + .about-para { margin-top: 0.9em; }
 .about-row--record { margin-top: 120px; }
 .record-word { font-size: var(--t-4); letter-spacing: -0.01em; padding-top: 1px; }
-.records { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 36px 48px; max-width: 980px; }
+.records { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 36px 48px; max-width: 980px; }
 .record { display: grid; gap: 12px; align-content: start; }
 .record h3 { font-size: var(--t-4); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .record ul { display: grid; gap: 10px; }
